@@ -1,0 +1,98 @@
+{
+  "metadata": {
+    "phase": "Phase 3 \u2014 Log Optimization & PII Protection",
+    "start_utc": "2026-12-19T08:42:44.241609+00:00",
+    "end_utc": "2026-12-19T08:48:06.844955+00:00",
+    "duration_seconds": 322.6,
+    "traffic_interval_s": 0.75,
+    "heartbeat_interval_s": 2.0,
+    "fault_mode": "normal",
+    "pii_policy": "Counts and hash prefixes only. Zero raw PII stored."
+  },
+  "baseline_reference": {
+    "bytes_over_time_5m": 2922635.0,
+    "bytes_rate_5m": 9742.12,
+    "lines_over_time_5m": 4459.0,
+    "lines_rate_5m": 14.8633,
+    "debug_lines": 3373.0,
+    "raw_email_lines": 362.0,
+    "raw_card_last4_lines": 362.0,
+    "raw_user_id_lines": 1086.0
+  },
+  "loki_after_5m": {
+    "bytes_over_time_5m": 691499.0,
+    "bytes_rate_5m_bytes_per_sec": 2305.0,
+    "bytes_by_service_5m": {
+      "fraud-check": 221960.0,
+      "ledger-service": 226625.0,
+      "payment-gateway": 242914.0
+    },
+    "lines_over_time_5m": 1074.0,
+    "lines_rate_5m_per_sec": 3.58,
+    "lines_by_service_5m": {
+      "fraud-check": 358.0,
+      "ledger-service": 358.0,
+      "payment-gateway": 358.0
+    },
+    "lines_by_level_5m": {
+      "INFO": 1074.0
+    }
+  },
+  "noise_counts_5m": {
+    "debug_heartbeat_lines": 0.0,
+    "health_probe_lines": 0.0,
+    "debug_level_lines": 0.0,
+    "request_headers_parsed_lines": 0.0,
+    "payload_serialization_lines": 0.0,
+    "info_payment_completed_lines": 358.0
+  },
+  "pii_exposure_counts_5m": {
+    "raw_email_lines": 0.0,
+    "bare_email_lines": 0.0,
+    "raw_card_last4_lines": 0.0,
+    "raw_user_id_lines": 0.0
+  },
+  "alloy_pipeline_deltas_5m": {
+    "drops_by_reason": {
+      "debug_heartbeat": 486.0,
+      "debug_level_noise": 1954.0,
+      "health_probe": 1188.0
+    },
+    "totals": {
+      "loki_write_dropped_bytes_total": 0.0,
+      "loki_write_dropped_entries_total": 0.0,
+      "loki_write_encoded_bytes_total": 166533.0,
+      "loki_write_sent_bytes_total": 166533.0,
+      "loki_write_sent_entries_total": 1170.0,
+      "otelcol_receiver_accepted_log_records_total": 4744.0
+    }
+  },
+  "reduction_percentages": {
+    "bytes_over_time_5m_pct": 76.34,
+    "bytes_rate_5m_pct": 76.34,
+    "lines_over_time_5m_pct": 75.91,
+    "lines_rate_5m_pct": 75.91,
+    "raw_email_pct": 100.0,
+    "raw_card_last4_pct": 100.0,
+    "raw_user_id_pct": 100.0
+  },
+  "trace_id_correlation_normal": {
+    "verified": true,
+    "tempo_http_status": 200,
+    "trace_id_hash_prefix": "e0bf51f78f4b",
+    "log_body_prefix": "payment_completed"
+  },
+  "fault_audit_log_check_separate_window": {
+    "window_start_utc": "2026-12-19T08:48:07.483124+00:00",
+    "window_end_utc": "2026-12-19T08:48:38.550706+00:00",
+    "restored_to_normal": true,
+    "warn_fault_mode_changed": 3.0,
+    "error_gateway_503": 8.0,
+    "error_silent_mismatch": 10.0,
+    "warn_ledger_divergence": 10.0,
+    "error_fraud_timeout": 4.0,
+    "error_fraud_timeout_raw_user_id": 0.0,
+    "error_fraud_timeout_redacted_user_id": 4.0,
+    "silent_mismatch_trace_correlation_http": 200
+  }
+}

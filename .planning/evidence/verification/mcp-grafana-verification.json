@@ -1,0 +1,44 @@
+{
+  "serverInfo": {
+    "name": "mcp-grafana",
+    "version": "(devel)"
+  },
+  "tools_count": 65,
+  "sample_tools": [
+    "add_activity_to_incident",
+    "alerting_manage_routing",
+    "alerting_manage_rules",
+    "analyze_loki_labels",
+    "check_datasources_health",
+    "create_annotation",
+    "create_datasource",
+    "create_folder",
+    "create_incident",
+    "create_snapshot",
+    "delete_snapshot",
+    "find_error_pattern_logs",
+    "find_slow_requests",
+    "generate_deeplink",
+    "get_alert_group"
+  ],
+  "call_4": {
+    "isError": false,
+    "preview": "{\"datasources\":[{\"id\":2,\"uid\":\"loki\",\"name\":\"Loki\",\"type\":\"loki\",\"isDefault\":false},{\"id\":1,\"uid\":\"prometheus\",\"name\":\"Prometheus\",\"type\":\"prometheus\",\"isDefault\":true},{\"id\":3,\"uid\":\"tempo\",\"name\":\"Tempo\",\"type\":\"tempo\",\"isDefault\":false}],\"total\":3,\"hasMore\":false}"
+  },
+  "call_5": {
+    "isError": false,
+    "preview": "[{\"uid\":\"\",\"title\":\"KuberPay Payment 5xx Error Rate \\u003e 5%\",\"state\":\"normal\",\"health\":\"ok\",\"rule_group\":\"kuberpay_incident_safe_alerts\",\"for\":\"10s\",\"last_evaluation\":\"2026-12-19T09:28:20Z\",\"labels\":{\"service\":\"payment-gateway\",\"severity\":\"critical\",\"signal\":\"errors\",\"team\":\"payments-sre\"},\"annotations\":{\"description\":\"Inspect Loki logs for payme"
+  },
+  "call_3": {
+    "isError": false,
+    "preview": "{\"dashboards\":[{\"uid\":\"kuberpay-cost-of-noise\",\"title\":\"KuberPay \u2014 Cost of Noise Observability\",\"url\":\"/d/kuberpay-cost-of-noise/kuberpay-e28094-cost-of-noise-observability\",\"type\":\"dash-db\",\"folderUid\":\"dg7qbavag4veod\",\"folderTitle\":\"KuberPay\",\"tags\":[\"alloy\",\"cost-of-noise\",\"kuberpay\",\"observability-mumbai\"]}],\"total\":1,\"hasMore\":false}"
+  },
+  "call_7": {
+    "isError": false,
+    "preview": "{\"data\":[{\"timestamp\":\"\\\"1797672455654958080\\\"\",\"line\":\"{\\\"body\\\":\\\"SILENT_SETTLEMENT_MISMATCH tx_id=tx_1c7f5baba06c charged_inr=87.71 settled_inr=8.77 status=200\\\",\\\"traceid\\\":\\\"8abd6094ed47265aecfe8f91fd2a0f41\\\",\\\"spanid\\\":\\\"d0633c1bd279e4f2\\\",\\\"severity\\\":\\\"ERROR\\\",\\\"flags\\\":1,\\\"attributes\\\":{\\\"code.filepath\\\":\\\"/app/services/payment_gateway/app"
+  },
+  "call_6": {
+    "isError": false,
+    "preview": "{\"data\":[{\"metric\":{},\"value\":[1797672510.307,\"153\"]}]}"
+  }
+}

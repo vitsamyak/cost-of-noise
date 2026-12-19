@@ -1,0 +1,153 @@
+{
+  "metadata": {
+    "capture_window": {
+      "warmup_note": "All 10 containers started 2026-12-19T08:00:30-32Z (~7.5+ min prior to T0).",
+      "start_utc": "2026-12-19T08:08:32.357723+00:00",
+      "end_utc": "2026-12-19T08:13:49.676538+00:00",
+      "duration_seconds": 317.32
+    },
+    "git": {
+      "branch": "feature/sanshrey-observability",
+      "commit_sha": "33f78ae63ee3d8b74617bef110e13e16892c9321"
+    },
+    "runtime_settings": {
+      "traffic-gen": {
+        "TRAFFIC_INTERVAL_S": "0.75"
+      },
+      "payment-gateway": {
+        "HEARTBEAT_INTERVAL_S": "2.0",
+        "INITIAL_FAULT_MODE": "normal",
+        "OTEL_EXPORTER_OTLP_ENDPOINT": "http://alloy:4317"
+      },
+      "ledger-service": {
+        "HEARTBEAT_INTERVAL_S": "2.0",
+        "OTEL_EXPORTER_OTLP_ENDPOINT": "http://alloy:4317"
+      },
+      "fraud-check": {
+        "HEARTBEAT_INTERVAL_S": "2.0",
+        "OTEL_EXPORTER_OTLP_ENDPOINT": "http://alloy:4317"
+      }
+    },
+    "config_sha256": {
+      "telemetry/alloy/config.alloy": "218B553C1C207091B8E662B5E5F0B16888CC11AC01A22ED28D9A5F87AD90C7DB",
+      "telemetry/prometheus/prometheus.yml": "D73BA7EAE93DE504C6B6316E7FFED7431558F7722D81BF13B301E5C1AD5E442C",
+      "telemetry/loki/loki.yaml": "AC18BC93F34CAE5B9FC87200D4BF5608CF55624BC87F80895CC6ACCB60C71E88",
+      "telemetry/tempo/tempo.yaml": "FDBC5AD5811D4CE56712DDD09E08BBFEB523439C84B0C029D2D636AB9A3C5E13",
+      "telemetry/grafana/provisioning/datasources/datasources.yaml": "D02CC3ACE7826ACAF8FBDEC63F83033EE6E8D4083376C6A08126F2EDEB863F68",
+      "telemetry/grafana/provisioning/alerting/noisy-alerts.yaml": "EA0BDF4D0999A3A083BD68E49772A0EC4966AB83E6431B9726AFE2F7853888FF"
+    },
+    "readiness_at_t0": {
+      "loki": {
+        "status": 200,
+        "body": "ready"
+      },
+      "tempo": {
+        "status": 200,
+        "body": "ready"
+      },
+      "tempo_echo": {
+        "status": 200,
+        "body": "echo"
+      },
+      "prometheus": {
+        "status": 200,
+        "body": "Prometheus Server is Ready."
+      },
+      "alloy": {
+        "status": 200,
+        "body": "Alloy is ready."
+      },
+      "grafana": {
+        "status": 200,
+        "body": "{\n  \"database\": \"ok\",\n  \"version\": \"11.4.0\",\n  \"commit\": \"b58701869e1a11b696010a6f28bd96b68a2cf0d0\"\n}"
+      }
+    }
+  },
+  "alloy_span_pipeline_deltas_5m": {
+    "otelcol_receiver_accepted_spans_delta": 10430.0,
+    "otelcol_receiver_accepted_spans_per_sec": 32.8692,
+    "otelcol_receiver_refused_spans_delta": 0.0,
+    "otelcol_exporter_sent_spans_delta": 10271.0,
+    "otelcol_exporter_sent_spans_per_sec": 32.3681,
+    "otelcol_exporter_send_failed_spans_delta": 0.0,
+    "sampling_ratio_exported_over_accepted": 0.9848
+  },
+  "promql_rates_5m": {
+    "receiver_accepted_spans_per_sec": 32.5895,
+    "exporter_sent_spans_per_sec": 32.5895
+  },
+  "tempo_search_window_5m": {
+    "limit_requested": 5000,
+    "traces_returned": 1654,
+    "possibly_truncated": false,
+    "search_metrics": {
+      "inspectedTraces": 2458,
+      "inspectedBytes": "391797",
+      "completedJobs": 1,
+      "totalJobs": 1
+    },
+    "by_service": {
+      "payment-gateway": 806,
+      "fraud-check": 424,
+      "ledger-service": 424
+    },
+    "by_root_trace_name": {
+      "fraud-check | GET /health": 392,
+      "ledger-service | GET /health": 392,
+      "payment-gateway | GET /health": 392,
+      "payment-gateway | POST /pay": 382,
+      "fraud-check | GET /metrics": 32,
+      "ledger-service | GET /metrics": 32,
+      "payment-gateway | GET /metrics": 32
+    },
+    "slow_gt_800ms_count": 0,
+    "traceql_health": {
+      "count": 1176,
+      "metrics": {
+        "inspectedBytes": "930019",
+        "completedJobs": 1,
+        "totalJobs": 1
+      }
+    },
+    "traceql_metrics": {
+      "count": 96,
+      "metrics": {
+        "inspectedBytes": "930019",
+        "completedJobs": 1,
+        "totalJobs": 1
+      }
+    },
+    "traceql_pay": {
+      "count": 382,
+      "metrics": {
+        "inspectedBytes": "772489",
+        "completedJobs": 1,
+        "totalJobs": 1
+      }
+    },
+    "traceql_errors": {
+      "count": 0,
+      "metrics": {
+        "inspectedBytes": "378426",
+        "completedJobs": 1,
+        "totalJobs": 1
+      }
+    },
+    "traceql_slow_800ms": {
+      "count": 0,
+      "metrics": {
+        "inspectedBytes": "348948",
+        "completedJobs": 1,
+        "totalJobs": 1
+      }
+    },
+    "traceql_silent_mismatch": {
+      "count": 0,
+      "metrics": {
+        "inspectedBytes": "382394",
+        "completedJobs": 1,
+        "totalJobs": 1
+      }
+    }
+  }
+}

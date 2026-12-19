@@ -1,0 +1,255 @@
+{
+  "metadata": {
+    "capture_window": {
+      "warmup_note": "All 10 containers started 2026-12-19T08:00:30-32Z (~7.5+ min prior to T0).",
+      "start_utc": "2026-12-19T08:08:32.357723+00:00",
+      "end_utc": "2026-12-19T08:13:49.676538+00:00",
+      "duration_seconds": 317.32
+    },
+    "git": {
+      "branch": "feature/sanshrey-observability",
+      "commit_sha": "33f78ae63ee3d8b74617bef110e13e16892c9321"
+    },
+    "runtime_settings": {
+      "traffic-gen": {
+        "TRAFFIC_INTERVAL_S": "0.75"
+      },
+      "payment-gateway": {
+        "HEARTBEAT_INTERVAL_S": "2.0",
+        "INITIAL_FAULT_MODE": "normal",
+        "OTEL_EXPORTER_OTLP_ENDPOINT": "http://alloy:4317"
+      },
+      "ledger-service": {
+        "HEARTBEAT_INTERVAL_S": "2.0",
+        "OTEL_EXPORTER_OTLP_ENDPOINT": "http://alloy:4317"
+      },
+      "fraud-check": {
+        "HEARTBEAT_INTERVAL_S": "2.0",
+        "OTEL_EXPORTER_OTLP_ENDPOINT": "http://alloy:4317"
+      }
+    },
+    "config_sha256": {
+      "telemetry/alloy/config.alloy": "218B553C1C207091B8E662B5E5F0B16888CC11AC01A22ED28D9A5F87AD90C7DB",
+      "telemetry/prometheus/prometheus.yml": "D73BA7EAE93DE504C6B6316E7FFED7431558F7722D81BF13B301E5C1AD5E442C",
+      "telemetry/loki/loki.yaml": "AC18BC93F34CAE5B9FC87200D4BF5608CF55624BC87F80895CC6ACCB60C71E88",
+      "telemetry/tempo/tempo.yaml": "FDBC5AD5811D4CE56712DDD09E08BBFEB523439C84B0C029D2D636AB9A3C5E13",
+      "telemetry/grafana/provisioning/datasources/datasources.yaml": "D02CC3ACE7826ACAF8FBDEC63F83033EE6E8D4083376C6A08126F2EDEB863F68",
+      "telemetry/grafana/provisioning/alerting/noisy-alerts.yaml": "EA0BDF4D0999A3A083BD68E49772A0EC4966AB83E6431B9726AFE2F7853888FF"
+    },
+    "readiness_at_t0": {
+      "loki": {
+        "status": 200,
+        "body": "ready"
+      },
+      "tempo": {
+        "status": 200,
+        "body": "ready"
+      },
+      "tempo_echo": {
+        "status": 200,
+        "body": "echo"
+      },
+      "prometheus": {
+        "status": 200,
+        "body": "Prometheus Server is Ready."
+      },
+      "alloy": {
+        "status": 200,
+        "body": "Alloy is ready."
+      },
+      "grafana": {
+        "status": 200,
+        "body": "{\n  \"database\": \"ok\",\n  \"version\": \"11.4.0\",\n  \"commit\": \"b58701869e1a11b696010a6f28bd96b68a2cf0d0\"\n}"
+      }
+    }
+  },
+  "alloy_rss_bytes_t0": 303726592.0,
+  "alloy_rss_bytes_t1": 320110592.0,
+  "alloy_rss_mib_t1": 305.28,
+  "prometheus_rss_bytes_t1": 148787200.0,
+  "prometheus_rss_mib_t1": 141.89,
+  "docker_stats_t0": [
+    {
+      "name": "fintech-frontend",
+      "cpu_perc": "0.32%",
+      "mem_usage": "11.09MiB / 48MiB",
+      "mem_perc": "23.10%",
+      "net_io": "232kB / 282kB",
+      "block_io": "0B / 8.19kB",
+      "pids": "13"
+    },
+    {
+      "name": "traffic-gen",
+      "cpu_perc": "0.43%",
+      "mem_usage": "23.23MiB / 128MiB",
+      "mem_perc": "18.15%",
+      "net_io": "794kB / 898kB",
+      "block_io": "0B / 0B",
+      "pids": "1"
+    },
+    {
+      "name": "payment-gateway",
+      "cpu_perc": "2.52%",
+      "mem_usage": "68.38MiB / 192MiB",
+      "mem_perc": "35.62%",
+      "net_io": "1.37MB / 14.4MB",
+      "block_io": "0B / 20.5kB",
+      "pids": "23"
+    },
+    {
+      "name": "fraud-check",
+      "cpu_perc": "1.04%",
+      "mem_usage": "55.19MiB / 192MiB",
+      "mem_perc": "28.74%",
+      "net_io": "917kB / 8.63MB",
+      "block_io": "0B / 0B",
+      "pids": "23"
+    },
+    {
+      "name": "ledger-service",
+      "cpu_perc": "1.11%",
+      "mem_usage": "56.04MiB / 192MiB",
+      "mem_perc": "29.19%",
+      "net_io": "935kB / 8.75MB",
+      "block_io": "0B / 0B",
+      "pids": "23"
+    },
+    {
+      "name": "alloy",
+      "cpu_perc": "2.03%",
+      "mem_usage": "153.3MiB / 256MiB",
+      "mem_perc": "59.87%",
+      "net_io": "29.4MB / 9.21MB",
+      "block_io": "0B / 893kB",
+      "pids": "17"
+    },
+    {
+      "name": "grafana",
+      "cpu_perc": "0.09%",
+      "mem_usage": "83.99MiB / 256MiB",
+      "mem_perc": "32.81%",
+      "net_io": "21.6MB / 18.7MB",
+      "block_io": "0B / 57.7MB",
+      "pids": "17"
+    },
+    {
+      "name": "loki",
+      "cpu_perc": "1.14%",
+      "mem_usage": "88.12MiB / 256MiB",
+      "mem_perc": "34.42%",
+      "net_io": "757kB / 38.7kB",
+      "block_io": "0B / 4.88MB",
+      "pids": "17"
+    },
+    {
+      "name": "prometheus",
+      "cpu_perc": "0.00%",
+      "mem_usage": "68.19MiB / 384MiB",
+      "mem_perc": "17.76%",
+      "net_io": "5.87MB / 3.1MB",
+      "block_io": "0B / 1.27MB",
+      "pids": "17"
+    },
+    {
+      "name": "tempo",
+      "cpu_perc": "0.08%",
+      "mem_usage": "213.8MiB / 384MiB",
+      "mem_perc": "55.68%",
+      "net_io": "695kB / 38.9kB",
+      "block_io": "0B / 4.83MB",
+      "pids": "17"
+    }
+  ],
+  "docker_stats_t1": [
+    {
+      "name": "fintech-frontend",
+      "cpu_perc": "4.87%",
+      "mem_usage": "11.49MiB / 48MiB",
+      "mem_perc": "23.93%",
+      "net_io": "369kB / 413kB",
+      "block_io": "0B / 8.19kB",
+      "pids": "13"
+    },
+    {
+      "name": "traffic-gen",
+      "cpu_perc": "0.37%",
+      "mem_usage": "22.71MiB / 128MiB",
+      "mem_perc": "17.74%",
+      "net_io": "1.31MB / 1.49MB",
+      "block_io": "0B / 0B",
+      "pids": "1"
+    },
+    {
+      "name": "payment-gateway",
+      "cpu_perc": "2.58%",
+      "mem_usage": "66.36MiB / 192MiB",
+      "mem_perc": "34.56%",
+      "net_io": "2.27MB / 34.4MB",
+      "block_io": "0B / 20.5kB",
+      "pids": "23"
+    },
+    {
+      "name": "fraud-check",
+      "cpu_perc": "0.94%",
+      "mem_usage": "56.64MiB / 192MiB",
+      "mem_perc": "29.50%",
+      "net_io": "1.52MB / 20.8MB",
+      "block_io": "0B / 0B",
+      "pids": "23"
+    },
+    {
+      "name": "ledger-service",
+      "cpu_perc": "1.03%",
+      "mem_usage": "57.12MiB / 192MiB",
+      "mem_perc": "29.75%",
+      "net_io": "1.55MB / 20.7MB",
+      "block_io": "0B / 0B",
+      "pids": "23"
+    },
+    {
+      "name": "alloy",
+      "cpu_perc": "1.38%",
+      "mem_usage": "168.2MiB / 256MiB",
+      "mem_perc": "65.69%",
+      "net_io": "71.8MB / 20.1MB",
+      "block_io": "0B / 2.35MB",
+      "pids": "18"
+    },
+    {
+      "name": "grafana",
+      "cpu_perc": "0.13%",
+      "mem_usage": "65.41MiB / 256MiB",
+      "mem_perc": "25.55%",
+      "net_io": "21.7MB / 18.8MB",
+      "block_io": "0B / 63.5MB",
+      "pids": "17"
+    },
+    {
+      "name": "loki",
+      "cpu_perc": "1.47%",
+      "mem_usage": "90.39MiB / 256MiB",
+      "mem_perc": "35.31%",
+      "net_io": "1.27MB / 55.9kB",
+      "block_io": "0B / 9.22MB",
+      "pids": "17"
+    },
+    {
+      "name": "prometheus",
+      "cpu_perc": "6.60%",
+      "mem_usage": "92.41MiB / 384MiB",
+      "mem_perc": "24.07%",
+      "net_io": "15.4MB / 3.31MB",
+      "block_io": "0B / 2.93MB",
+      "pids": "17"
+    },
+    {
+      "name": "tempo",
+      "cpu_perc": "0.48%",
+      "mem_usage": "217.4MiB / 384MiB",
+      "mem_perc": "56.61%",
+      "net_io": "1.16MB / 64kB",
+      "block_io": "0B / 10.4MB",
+      "pids": "17"
+    }
+  ]
+}

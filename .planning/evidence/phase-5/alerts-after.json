@@ -1,0 +1,178 @@
+{
+  "phase": "Phase 5 \u2014 Incident-Safe Alerting",
+  "baseline_reference": {
+    "total_rules": 4,
+    "firing_in_normal_mode": 3,
+    "legacy_noisy_rules": 4
+  },
+  "after_rules_count": 4,
+  "after_rules": [
+    {
+      "uid": "kuberpay_payment_5xx_burn",
+      "title": "KuberPay Payment 5xx Error Rate > 5%",
+      "for": "10s",
+      "severity": "critical"
+    },
+    {
+      "uid": "kuberpay_high_value_payment_failures",
+      "title": "KuberPay High-Value Payment Failure (> INR 5,000 / 2m)",
+      "for": "0s",
+      "severity": "critical"
+    },
+    {
+      "uid": "kuberpay_p95_latency_degradation",
+      "title": "KuberPay P95 Payment Latency > 800ms",
+      "for": "10s",
+      "severity": "warning"
+    },
+    {
+      "uid": "kuberpay_silent_settlement_mismatch",
+      "title": "KuberPay Silent Settlement Mismatch (HTTP 200)",
+      "for": "0s",
+      "severity": "critical"
+    }
+  ],
+  "normal_mode_check": {
+    "utc": "2026-12-19T08:59:50.461874+00:00",
+    "firing_count": 0,
+    "pending_count": 0,
+    "normal_count": 4,
+    "alerts": [
+      {
+        "alertname": "KuberPay High-Value Payment Failure (> INR 5,000 / 2m)",
+        "state": "Normal",
+        "severity": "critical",
+        "signal": "business_impact",
+        "value": ""
+      },
+      {
+        "alertname": "KuberPay P95 Payment Latency > 800ms",
+        "state": "Normal",
+        "severity": "warning",
+        "signal": "latency",
+        "value": ""
+      },
+      {
+        "alertname": "KuberPay Payment 5xx Error Rate > 5%",
+        "state": "Normal",
+        "severity": "critical",
+        "signal": "errors",
+        "value": ""
+      },
+      {
+        "alertname": "KuberPay Silent Settlement Mismatch (HTTP 200)",
+        "state": "Normal",
+        "severity": "critical",
+        "signal": "data_integrity",
+        "value": ""
+      }
+    ]
+  },
+  "fault_replay_check": {
+    "start_utc": "2026-12-19T08:59:50.525566+00:00",
+    "end_utc": "2026-12-19T09:01:50.864155+00:00",
+    "exit_code": 0,
+    "restored_to_normal": true,
+    "alerts_that_fired": {
+      "KuberPay High-Value Payment Failure (> INR 5,000 / 2m)": "2026-12-19T09:00:10.600503+00:00",
+      "KuberPay Payment 5xx Error Rate > 5%": "2026-12-19T09:00:30.648412+00:00",
+      "KuberPay P95 Payment Latency > 800ms": "2026-12-19T09:00:50.704875+00:00",
+      "KuberPay Silent Settlement Mismatch (HTTP 200)": "2026-12-19T09:01:00.729748+00:00"
+    },
+    "fired_count": 4,
+    "timeline": [
+      {
+        "utc": "2026-12-19T09:00:00.566025+00:00",
+        "firing": []
+      },
+      {
+        "utc": "2026-12-19T09:00:10.600525+00:00",
+        "firing": [
+          "KuberPay High-Value Payment Failure (> INR 5,000 / 2m)"
+        ]
+      },
+      {
+        "utc": "2026-12-19T09:00:20.633346+00:00",
+        "firing": [
+          "KuberPay High-Value Payment Failure (> INR 5,000 / 2m)"
+        ]
+      },
+      {
+        "utc": "2026-12-19T09:00:30.648417+00:00",
+        "firing": [
+          "KuberPay High-Value Payment Failure (> INR 5,000 / 2m)",
+          "KuberPay Payment 5xx Error Rate > 5%"
+        ]
+      },
+      {
+        "utc": "2026-12-19T09:00:40.675727+00:00",
+        "firing": [
+          "KuberPay Payment 5xx Error Rate > 5%",
+          "KuberPay High-Value Payment Failure (> INR 5,000 / 2m)"
+        ]
+      },
+      {
+        "utc": "2026-12-19T09:00:50.704882+00:00",
+        "firing": [
+          "KuberPay High-Value Payment Failure (> INR 5,000 / 2m)",
+          "KuberPay P95 Payment Latency > 800ms",
+          "KuberPay Payment 5xx Error Rate > 5%"
+        ]
+      },
+      {
+        "utc": "2026-12-19T09:01:00.729753+00:00",
+        "firing": [
+          "KuberPay P95 Payment Latency > 800ms",
+          "KuberPay Payment 5xx Error Rate > 5%",
+          "KuberPay Silent Settlement Mismatch (HTTP 200)",
+          "KuberPay High-Value Payment Failure (> INR 5,000 / 2m)"
+        ]
+      },
+      {
+        "utc": "2026-12-19T09:01:10.756726+00:00",
+        "firing": [
+          "KuberPay High-Value Payment Failure (> INR 5,000 / 2m)",
+          "KuberPay P95 Payment Latency > 800ms",
+          "KuberPay Payment 5xx Error Rate > 5%",
+          "KuberPay Silent Settlement Mismatch (HTTP 200)"
+        ]
+      },
+      {
+        "utc": "2026-12-19T09:01:20.786446+00:00",
+        "firing": [
+          "KuberPay High-Value Payment Failure (> INR 5,000 / 2m)",
+          "KuberPay P95 Payment Latency > 800ms",
+          "KuberPay Payment 5xx Error Rate > 5%",
+          "KuberPay Silent Settlement Mismatch (HTTP 200)"
+        ]
+      },
+      {
+        "utc": "2026-12-19T09:01:30.814047+00:00",
+        "firing": [
+          "KuberPay Payment 5xx Error Rate > 5%",
+          "KuberPay Silent Settlement Mismatch (HTTP 200)",
+          "KuberPay High-Value Payment Failure (> INR 5,000 / 2m)",
+          "KuberPay P95 Payment Latency > 800ms"
+        ]
+      },
+      {
+        "utc": "2026-12-19T09:01:40.848180+00:00",
+        "firing": [
+          "KuberPay High-Value Payment Failure (> INR 5,000 / 2m)",
+          "KuberPay P95 Payment Latency > 800ms",
+          "KuberPay Payment 5xx Error Rate > 5%",
+          "KuberPay Silent Settlement Mismatch (HTTP 200)"
+        ]
+      },
+      {
+        "utc": "2026-12-19T09:01:50.862259+00:00",
+        "firing": [
+          "KuberPay High-Value Payment Failure (> INR 5,000 / 2m)",
+          "KuberPay P95 Payment Latency > 800ms",
+          "KuberPay Payment 5xx Error Rate > 5%",
+          "KuberPay Silent Settlement Mismatch (HTTP 200)"
+        ]
+      }
+    ]
+  }
+}

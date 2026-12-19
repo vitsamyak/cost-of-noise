@@ -9,11 +9,55 @@ prometheus.scrape "fintech_services" {
     { "__address__" = "fraud-check:8013",     "service" = "fraud-check"     },
   ]
   scrape_interval = "10s"
-  forward_to      = [prometheus.relabel.passthrough.receiver]
+  honor_labels    = false
+  forward_to      = [prometheus.relabel.fintech_metrics_guard.receiver]
 }
 
-prometheus.relabel "passthrough" {
-  // Currently forwards ALL unbounded labels (user_id, tx_id, request_id, instance_ip).
+prometheus.relabel "fintech_metrics_guard" {
+  // Phase 2: Resolve service/exported_service duplication created when scrape
+  // targets set service=<name> matching the app's own service label.
+  // Safe because exported_service is strictly identical to service for all fintech services.
+  rule {
+    action = "labeldrop"
+    regex  = "exported_service"
+  }
+
+  // Defensive guardrail (NO blind labeldrop on counters):
+  // If any future regression reintroduces unbounded labels on fintech_* metrics,
+  // drop the offending series outright instead of collapsing counters into
+  // duplicate-sample collisions.
+  rule {
+    source_labels = ["__name__", "user_id"]
+    separator     = ";"
+    regex         = "fintech_.*;.+"
+    action        = "drop"
+  }
+  rule {
+    source_labels = ["__name__", "tx_id"]
+    separator     = ";"
+    regex         = "fintech_.*;.+"
+    action        = "drop"
+  }
+  rule {
+    source_labels = ["__name__", "request_id"]
+    separator     = ";"
+    regex         = "fintech_.*;.+"
+    action        = "drop"
+  }
+  rule {
+    source_labels = ["__name__", "instance_ip"]
+    separator     = ";"
+    regex         = "fintech_.*;.+"
+    action        = "drop"
+  }
+
+  // Defensive drop of redundant *_created series for fintech_* metrics.
+  rule {
+    source_labels = ["__name__"]
+    regex         = "fintech_.*_created"
+    action        = "drop"
+  }
+
   forward_to = [prometheus.remote_write.local.receiver]
 }
 
@@ -31,8 +75,174 @@ otelcol.receiver.otlp "default" {
     endpoint = "0.0.0.0:4318"
   }
   output {
-    traces = [otelcol.processor.batch.default.input]
+    traces = [otelcol.processor.filter.drop_noise_spans.input]
     logs   = [otelcol.processor.batch.default.input]
+  }
+}
+
+// Phase 4: Drop /health and /metrics spans (including FastAPI ASGI send/receive child spans)
+// before spanmetrics and tail sampling so they do not pollute RED metrics or Tempo storage.
+otelcol.processor.filter "drop_noise_spans" {
+  error_mode = "ignore"
+  traces {
+    span = [
+      `attributes["http.target"] == "/health"`,
+      `attributes["http.target"] == "/metrics"`,
+      `attributes["http.route"] == "/health"`,
+      `attributes["http.route"] == "/metrics"`,
+      `attributes["url.path"] == "/health"`,
+      `attributes["url.path"] == "/metrics"`,
+      `IsMatch(name, "^(GET )?/(health|metrics)(\\b|$)")`,
+    ]
+  }
+  output {
+    traces = [otelcol.processor.transform.tag_high_value.input]
+  }
+}
+
+// Phase 4: fintech.amount_inr is emitted as doubleValue (float), which tail_sampling's
+// integer-only numeric_attribute policy can miss. Tag a boolean fintech.high_value flag
+// via OTTL so 100% of high-value INR payments (>= 5000 INR) are reliably retained.
+otelcol.processor.transform "tag_high_value" {
+  error_mode = "ignore"
+  trace_statements {
+    context = "span"
+    statements = [
+      `set(attributes["fintech.high_value"], true) where attributes["fintech.amount_inr"] >= 5000.0`,
+    ]
+  }
+  output {
+    // Metric-first fan-out: derive RED metrics with exemplars BEFORE tail sampling!
+    traces = [
+      otelcol.connector.spanmetrics.default.input,
+      otelcol.processor.tail_sampling.default.input,
+    ]
+  }
+}
+
+otelcol.connector.spanmetrics "default" {
+  namespace              = "traces_spanmetrics"
+  metrics_flush_interval = "15s"
+  histogram {
+    explicit {
+      buckets = ["10ms", "25ms", "50ms", "100ms", "250ms", "500ms", "800ms", "1s", "2.5s", "5s"]
+    }
+  }
+  dimension {
+    name = "http.status_code"
+  }
+  dimension {
+    name = "http.route"
+  }
+  dimension {
+    name = "fintech.corridor"
+  }
+  exemplars {
+    enabled = true
+  }
+  output {
+    metrics = [otelcol.exporter.prometheus.spanmetrics.input]
+  }
+}
+
+otelcol.exporter.prometheus "spanmetrics" {
+  forward_to = [prometheus.remote_write.local.receiver]
+}
+
+// Phase 4: Memory-bounded tail-based trace sampling (Alloy mem_limit: 256m).
+// Policies combine with OR semantics:
+//  - 100% of errors (OTel ERROR status, HTTP 5xx, error=true)
+//  - 100% of slow traces (> 800ms)
+//  - 100% of high-value INR payments (fintech.high_value == true, >= 5000 INR)
+//  - 100% of silent settlement mismatches (fintech.silent_mismatch / fintech.ledger_mismatch)
+//  - 8% probabilistic sample of routine successful payments (within 5-10% target)
+otelcol.processor.tail_sampling "default" {
+  decision_wait               = "5s"
+  num_traces                  = 500
+  expected_new_traces_per_sec = 5
+
+  policy {
+    name = "errors_status_code"
+    type = "status_code"
+    status_code {
+      status_codes = ["ERROR"]
+    }
+  }
+
+  policy {
+    name = "errors_http_5xx"
+    type = "numeric_attribute"
+    numeric_attribute {
+      key       = "http.status_code"
+      min_value = 500
+      max_value = 599
+    }
+  }
+
+  policy {
+    name = "errors_http_5xx_semconv"
+    type = "numeric_attribute"
+    numeric_attribute {
+      key       = "http.response.status_code"
+      min_value = 500
+      max_value = 599
+    }
+  }
+
+  policy {
+    name = "errors_bool_attr"
+    type = "boolean_attribute"
+    boolean_attribute {
+      key   = "error"
+      value = true
+    }
+  }
+
+  policy {
+    name = "slow_traces_800ms"
+    type = "latency"
+    latency {
+      threshold_ms = 800
+    }
+  }
+
+  policy {
+    name = "high_value_inr"
+    type = "boolean_attribute"
+    boolean_attribute {
+      key   = "fintech.high_value"
+      value = true
+    }
+  }
+
+  policy {
+    name = "silent_mismatch"
+    type = "boolean_attribute"
+    boolean_attribute {
+      key   = "fintech.silent_mismatch"
+      value = true
+    }
+  }
+
+  policy {
+    name = "ledger_mismatch"
+    type = "boolean_attribute"
+    boolean_attribute {
+      key   = "fintech.ledger_mismatch"
+      value = true
+    }
+  }
+
+  policy {
+    name = "routine_payments_8pct"
+    type = "probabilistic"
+    probabilistic {
+      sampling_percentage = 8
+    }
+  }
+
+  output {
+    traces = [otelcol.processor.batch.default.input]
   }
 }
 
@@ -40,9 +250,7 @@ otelcol.processor.batch "default" {
   send_batch_size = 512
   timeout         = "2s"
   output {
-    // Currently sends 100% of traces (including /health and routine healthy calls) to Tempo.
     traces = [otelcol.exporter.otlp.tempo.input]
-    // Currently ships 100% of DEBUG heartbeats and unredacted payload logs to Loki.
     logs   = [otelcol.exporter.loki.default.input]
   }
 }
@@ -57,11 +265,56 @@ otelcol.exporter.otlp "tempo" {
 }
 
 otelcol.exporter.loki "default" {
-  forward_to = [loki.process.passthrough.receiver]
+  forward_to = [loki.process.fintech_log_guard.receiver]
 }
 
-loki.process "passthrough" {
-  // Add stage.drop / stage.replace rules here to cut noisy DEBUG logs and redact PII.
+loki.process "fintech_log_guard" {
+  // Phase 3: Filter noisy DEBUG heartbeats, /health probes, and verbose DEBUG payload logs.
+  // WARN, ERROR, INFO business audit logs, and SILENT_SETTLEMENT_MISMATCH are preserved 100%.
+  stage.drop {
+    expression          = "heartbeat_ok"
+    drop_counter_reason = "debug_heartbeat"
+  }
+
+  stage.drop {
+    expression          = "health_probe"
+    drop_counter_reason = "health_probe"
+  }
+
+  stage.drop {
+    source              = "level"
+    expression          = "^DEBUG$"
+    drop_counter_reason = "debug_level_noise"
+  }
+
+  // Fallback check on JSON severity field in case level label differs.
+  stage.drop {
+    expression          = "\"severity\":\"DEBUG\""
+    drop_counter_reason = "debug_severity_json"
+  }
+
+  // Phase 3: Redact PII before Loki storage (runs on all retained INFO/WARN/ERROR logs).
+  // Does NOT alter traceid, spanid, trace_id, tx_id, or audit message text.
+  stage.replace {
+    expression = "email=([^\\s\"\\\\]+)"
+    replace    = "[REDACTED_EMAIL]"
+  }
+
+  stage.replace {
+    expression = "([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,})"
+    replace    = "[REDACTED_EMAIL]"
+  }
+
+  stage.replace {
+    expression = "card_last4=([0-9]{4})"
+    replace    = "[REDACTED_CARD]"
+  }
+
+  stage.replace {
+    expression = "user_id=([^\\s\"\\\\]+)"
+    replace    = "[REDACTED_USER]"
+  }
+
   forward_to = [loki.write.default.receiver]
 }
 

@@ -1,0 +1,207 @@
+{
+  "metadata": {
+    "phase": "Phase 8 \u2014 Final Remediation Combined Whole-Stack Validation",
+    "normal_window_start_utc": "2026-12-19T09:21:14.181667+00:00",
+    "normal_window_end_utc": "2026-12-19T09:26:35.374570+00:00",
+    "duration_seconds": 321.19,
+    "traffic_interval_s": 0.75,
+    "heartbeat_interval_s": 2.0
+  },
+  "combined_series_and_samples": {
+    "fintech_active_series": 85,
+    "traces_spanmetrics_series": 574,
+    "combined_active_fintech_plus_spanmetrics": 659,
+    "head_series_live_incl_phase1_history": 16304,
+    "samples_per_sec_5m_promql": 180.26,
+    "samples_per_sec_delta_avg": 176.8,
+    "explicit_0_8s_bucket_series": 3,
+    "gt_800ms_requests_normal_5m": 0.0,
+    "reduction_fintech_only_pct": 98.9,
+    "reduction_combined_with_spanmetrics_vs_base_fintech_pct": 91.45,
+    "reduction_samples_5m_live_pct": 75.35
+  },
+  "logs_and_pii": {
+    "loki_bytes_5m": 687645.0,
+    "loki_bps_5m": 2292.15,
+    "loki_lines_5m": 1068.0,
+    "loki_reduction_bytes_pct": 76.47,
+    "loki_reduction_lines_pct": 76.05,
+    "loki_noise_and_pii_5m": {
+      "heartbeat_ok": 0.0,
+      "health_probe": 0.0,
+      "debug_level": 0.0,
+      "raw_email": 0.0,
+      "raw_card_last4": 0.0,
+      "raw_user_id": 0.0
+    },
+    "alloy_drops_delta_5m": {
+      "debug_heartbeat": 480.0,
+      "debug_level_noise": 1930.0,
+      "health_probe": 1163.0
+    },
+    "docker_stdout_pii_after_fault_replay": {
+      "payment-gateway": {
+        "lines": 1752,
+        "debug_lines": 0,
+        "raw_email": 0,
+        "raw_card_last4": 0,
+        "raw_user_id": 0,
+        "redacted_user_id": 0
+      },
+      "ledger-service": {
+        "lines": 1673,
+        "debug_lines": 0,
+        "raw_email": 0,
+        "raw_card_last4": 0,
+        "raw_user_id": 0,
+        "redacted_user_id": 0
+      },
+      "fraud-check": {
+        "lines": 1721,
+        "debug_lines": 0,
+        "raw_email": 0,
+        "raw_card_last4": 0,
+        "raw_user_id": 0,
+        "redacted_user_id": 8
+      }
+    }
+  },
+  "traces_and_exemplars": {
+    "spans_accepted_per_sec": 32.7,
+    "spans_exported_per_sec": 3.44,
+    "spans_exported_reduction_pct": 89.37,
+    "tempo_traces_normal_5m": 60,
+    "tempo_traces_reduction_pct": 96.37,
+    "tempo_health_normal": 0,
+    "tempo_metrics_normal": 0,
+    "exemplar_resolution_rates": {
+      "traces_spanmetrics_calls_total": {
+        "unique_exemplars": 2269,
+        "checked": 30,
+        "tempo_200": 4,
+        "tempo_404_or_err": 26,
+        "hit_rate_pct": 13.3
+      },
+      "traces_spanmetrics_duration_milliseconds_bucket": {
+        "unique_exemplars": 2844,
+        "checked": 30,
+        "tempo_200": 18,
+        "tempo_404_or_err": 12,
+        "hit_rate_pct": 60.0
+      }
+    }
+  },
+  "alerts": {
+    "normal_firing": [],
+    "fault_replay_modes": {
+      "gateway_503": {
+        "start": "2026-12-19T09:26:36.014424+00:00",
+        "end": "2026-12-19T09:26:56.027515+00:00",
+        "firing_alerts_at_end": []
+      },
+      "slow_settlement": {
+        "start": "2026-12-19T09:26:56.058304+00:00",
+        "end": "2026-12-19T09:27:16.082607+00:00",
+        "firing_alerts_at_end": [
+          "KuberPay Payment 5xx Error Rate > 5%"
+        ]
+      },
+      "silent_mismatch": {
+        "start": "2026-12-19T09:27:16.100645+00:00",
+        "end": "2026-12-19T09:27:36.130114+00:00",
+        "firing_alerts_at_end": [
+          "KuberPay P95 Payment Latency > 800ms",
+          "KuberPay Payment 5xx Error Rate > 5%"
+        ]
+      },
+      "fraud_timeout": {
+        "start": "2026-12-19T09:27:36.153469+00:00",
+        "end": "2026-12-19T09:27:56.185993+00:00",
+        "firing_alerts_at_end": [
+          "KuberPay High-Value Payment Failure (> INR 5,000 / 2m)",
+          "KuberPay P95 Payment Latency > 800ms",
+          "KuberPay Payment 5xx Error Rate > 5%",
+          "KuberPay Silent Settlement Mismatch (HTTP 200)"
+        ]
+      }
+    },
+    "restored_gateway_health": {
+      "status": "ok",
+      "service": "payment-gateway",
+      "mode": "normal"
+    }
+  },
+  "fault_replay_volume_and_latency_deltas": {
+    "charged_ok_delta_inr": 67276.0,
+    "charged_error_delta_inr": 25637.97,
+    "settled_matched_delta_inr": 44455.93,
+    "settled_mismatch_delta_inr": 2282.01,
+    "gt_800ms_exact_bucket_delta": 17.0
+  },
+  "bug13_span_error_verification": {
+    "http_502": {
+      "tempo_error_traces": 8,
+      "inner_span_status_error_verified": true
+    },
+    "http_503": {
+      "tempo_error_traces": 16,
+      "inner_span_status_error_verified": true
+    },
+    "http_504": {
+      "tempo_error_traces": 8,
+      "inner_span_status_error_verified": true
+    }
+  },
+  "docker_stats": {
+    "payment-gateway": {
+      "cpu": "6.31%",
+      "mem": "71.32MiB / 192MiB",
+      "mem_pct": "37.15%"
+    },
+    "ledger-service": {
+      "cpu": "2.11%",
+      "mem": "52.56MiB / 192MiB",
+      "mem_pct": "27.38%"
+    },
+    "fraud-check": {
+      "cpu": "1.97%",
+      "mem": "53.3MiB / 192MiB",
+      "mem_pct": "27.76%"
+    },
+    "fintech-frontend": {
+      "cpu": "0.00%",
+      "mem": "10.64MiB / 48MiB",
+      "mem_pct": "22.18%"
+    },
+    "traffic-gen": {
+      "cpu": "1.23%",
+      "mem": "22.97MiB / 128MiB",
+      "mem_pct": "17.94%"
+    },
+    "alloy": {
+      "cpu": "1.24%",
+      "mem": "183.2MiB / 256MiB",
+      "mem_pct": "71.55%"
+    },
+    "grafana": {
+      "cpu": "0.15%",
+      "mem": "63.48MiB / 256MiB",
+      "mem_pct": "24.80%"
+    },
+    "loki": {
+      "cpu": "1.12%",
+      "mem": "100.8MiB / 256MiB",
+      "mem_pct": "39.38%"
+    },
+    "prometheus": {
+      "cpu": "0.00%",
+      "mem": "104.8MiB / 384MiB",
+      "mem_pct": "27.28%"
+    },
+    "tempo": {
+      "cpu": "0.10%",
+      "mem": "322MiB / 384MiB",
+      "mem_pct": "83.85%"
+    }
+  }
+}

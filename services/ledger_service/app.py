@@ -89,5 +89,6 @@ def record_entry(entry: LedgerRecord) -> dict[str, object]:
         tx_id=entry.tx_id,
         request_id=req_id,
         duration_s=time.perf_counter() - t0,
+        corridor=entry.corridor,
     )
     return {"recorded": True, "tx_id": entry.tx_id, "mismatch": mismatch}

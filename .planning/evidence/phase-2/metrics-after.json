@@ -1,0 +1,278 @@
+{
+  "metadata": {
+    "phase": "Phase 2 \u2014 Metrics Optimization & Cardinality Control",
+    "start_utc": "2026-12-19T08:24:33.023295+00:00",
+    "end_utc": "2026-12-19T08:29:58.176950+00:00",
+    "duration_seconds": 325.15,
+    "git_commit_sha": "33f78ae63ee3d8b74617bef110e13e16892c9321",
+    "traffic_interval_s": 0.75,
+    "heartbeat_interval_s": 2.0,
+    "fault_mode": "normal",
+    "methodology": "Simultaneous 5-minute window measured on BOTH (1) live stack Prometheus (:9090, retaining Phase 1 historical series until 6h compaction/expiry) and (2) isolated clean-start ephemeral Prometheus (:19090, identical image/flags/scrape intervals, no baseline history)."
+  },
+  "baseline_reference": {
+    "prometheus_tsdb_head_series_t1": 9176.0,
+    "sample_ingestion_rate_5m": 731.2456,
+    "total_fintech_series": 7706,
+    "fintech_http_requests_total_series": 2878,
+    "fintech_payment_volume_inr_total_series": 953
+  },
+  "live_prometheus_9090": {
+    "note": "Includes historical Phase 1 high-cardinality series still in TSDB head storage (volumes NOT deleted).",
+    "head_series_t0": 15287.0,
+    "head_series_t1": 15289.0,
+    "head_series_delta_in_window": 2.0,
+    "sample_ingestion_rate_5m_promql": 116.9474,
+    "window_delta_samples": 38555.0,
+    "window_avg_samples_per_sec": 118.5747,
+    "currently_active_bounded_fintech_series": {
+      "fintech_http_requests_total": 17,
+      "fintech_request_duration_seconds_bucket": 30,
+      "fintech_request_duration_seconds_count": 3,
+      "fintech_request_duration_seconds_sum": 3,
+      "fintech_payment_volume_inr_total": 12,
+      "fintech_active_fault_mode": 5
+    },
+    "currently_active_bounded_fintech_total": 70,
+    "all_fintech_series_incl_retained_history": {
+      "fintech_http_requests_total": 17,
+      "fintech_request_duration_seconds_bucket": 30,
+      "fintech_request_duration_seconds_count": 3,
+      "fintech_request_duration_seconds_sum": 3,
+      "fintech_payment_volume_inr_total": 12,
+      "fintech_active_fault_mode": 5
+    },
+    "retained_historical_forbidden_label_series": {
+      "user_id": 0,
+      "tx_id": 0,
+      "request_id": 0,
+      "instance_ip": 0
+    },
+    "retained_historical_exported_service_series": 0,
+    "retained_historical_created_series": 0,
+    "sum_rate_bounded_http_requests_1m": 3.6,
+    "sum_rate_bounded_http_requests_5m": 3.6207,
+    "req_delta_bounded": 1159.0,
+    "vol_delta_bounded": 646441.62
+  },
+  "clean_start_prometheus_19090": {
+    "note": "Isolated temporary prom/prometheus:v3.0.1 with equivalent config/flags, zero Phase 1 history.",
+    "head_series_t0": 1398.0,
+    "head_series_t1": 1460.0,
+    "head_series_delta_in_window": 62.0,
+    "sample_ingestion_rate_5m_promql": 101.7509,
+    "window_delta_samples": 33560.0,
+    "window_avg_samples_per_sec": 103.2127,
+    "fintech_series_by_metric": {
+      "fintech_active_fault_mode": 5,
+      "fintech_http_requests_total": 17,
+      "fintech_payment_volume_inr_total": 12,
+      "fintech_request_duration_seconds_bucket": 30,
+      "fintech_request_duration_seconds_count": 3,
+      "fintech_request_duration_seconds_sum": 3
+    },
+    "total_fintech_series": 70,
+    "forbidden_label_series": {
+      "user_id": 0,
+      "tx_id": 0,
+      "request_id": 0,
+      "instance_ip": 0
+    },
+    "exported_service_series": 0,
+    "created_series": 0,
+    "http_requests_series_by_service_endpoint": [
+      {
+        "service": "ledger-service",
+        "endpoint": "/ledger/record",
+        "series": 4
+      },
+      {
+        "service": "fraud-check",
+        "endpoint": "/fraud/score",
+        "series": 1
+      },
+      {
+        "service": "payment-gateway",
+        "endpoint": "/pay",
+        "series": 12
+      }
+    ],
+    "request_totals_by_service_endpoint": [
+      {
+        "service": "ledger-service",
+        "endpoint": "/ledger/record",
+        "total": 464.0
+      },
+      {
+        "service": "fraud-check",
+        "endpoint": "/fraud/score",
+        "total": 465.0
+      },
+      {
+        "service": "payment-gateway",
+        "endpoint": "/pay",
+        "total": 473.0
+      }
+    ],
+    "payment_volume_by_corridor_tier_status": [
+      {
+        "corridor": "upi_collect",
+        "merchant_tier": "enterprise",
+        "status": "ok",
+        "total_inr": 121432.71
+      },
+      {
+        "corridor": "imps",
+        "merchant_tier": "retail",
+        "status": "ok",
+        "total_inr": 105839.62
+      },
+      {
+        "corridor": "imps",
+        "merchant_tier": "smb",
+        "status": "ok",
+        "total_inr": 54289.54
+      },
+      {
+        "corridor": "upi_collect",
+        "merchant_tier": "smb",
+        "status": "ok",
+        "total_inr": 85370.44
+      },
+      {
+        "corridor": "upi_qr",
+        "merchant_tier": "retail",
+        "status": "ok",
+        "total_inr": 54313.99
+      },
+      {
+        "corridor": "imps",
+        "merchant_tier": "enterprise",
+        "status": "ok",
+        "total_inr": 61060.95
+      },
+      {
+        "corridor": "card_3ds",
+        "merchant_tier": "retail",
+        "status": "ok",
+        "total_inr": 68590.98
+      },
+      {
+        "corridor": "card_3ds",
+        "merchant_tier": "smb",
+        "status": "ok",
+        "total_inr": 26606.6
+      },
+      {
+        "corridor": "upi_collect",
+        "merchant_tier": "retail",
+        "status": "ok",
+        "total_inr": 108181.32
+      },
+      {
+        "corridor": "card_3ds",
+        "merchant_tier": "enterprise",
+        "status": "ok",
+        "total_inr": 68445.86
+      },
+      {
+        "corridor": "upi_qr",
+        "merchant_tier": "enterprise",
+        "status": "ok",
+        "total_inr": 36281.51
+      },
+      {
+        "corridor": "upi_qr",
+        "merchant_tier": "smb",
+        "status": "ok",
+        "total_inr": 23162.3
+      }
+    ],
+    "req_delta_5m": 1170.0,
+    "req_avg_rps_from_delta": 3.5983,
+    "hist_count_delta_5m": 1170.0,
+    "vol_delta_5m_inr": 648534.67,
+    "vol_inr_per_min_from_delta": 119672.9,
+    "sum_rate_http_requests_1m": 3.6,
+    "sum_rate_http_requests_5m": 3.6207,
+    "sum_rate_hist_count_5m": 3.6207,
+    "sum_rate_payment_volume_5m_inr_per_sec": 1936.6858,
+    "p95_overall_seconds_5m": 0.093,
+    "direct_service_metrics_snapshot": {
+      "payment-gateway": {
+        "http_requests_total": 475.0,
+        "payment_volume_inr_total": 814402.46,
+        "hist_count": 475.0
+      },
+      "ledger-service": {
+        "http_requests_total": 475.0,
+        "payment_volume_inr_total": 0.0,
+        "hist_count": 475.0
+      },
+      "fraud-check": {
+        "http_requests_total": 475.0,
+        "payment_volume_inr_total": 0.0,
+        "hist_count": 475.0
+      }
+    }
+  },
+  "reduction_percentages": {
+    "clean_head_series_vs_baseline_t1": 84.09,
+    "clean_sample_rate_5m_vs_baseline": 86.09,
+    "live_sample_rate_5m_vs_baseline": 84.01,
+    "total_fintech_series_clean_vs_baseline": 99.09,
+    "total_fintech_series_live_active_vs_baseline": 99.09,
+    "http_requests_series_clean_vs_baseline": 99.41,
+    "payment_volume_series_clean_vs_baseline": 98.74,
+    "head_series_growth_delta_5m_vs_baseline": 97.95
+  },
+  "alloy_remote_storage": {
+    "samples_delta": 4290.0,
+    "failed_samples_delta": 0.0,
+    "retried_samples_delta": 0.0,
+    "dropped_samples_delta": null,
+    "error_log_lines_last_10m": 0,
+    "prom_error_log_lines_last_10m": 0
+  },
+  "resources_t1": {
+    "prometheus_live": {
+      "cpu_perc": "0.28%",
+      "mem_usage": "95.64MiB / 384MiB",
+      "mem_perc": "24.91%",
+      "net_io": "46.3MB / 4.18MB"
+    },
+    "prometheus_clean": {
+      "cpu_perc": "0.09%",
+      "mem_usage": "34.65MiB / 7.577GiB",
+      "mem_perc": "0.45%",
+      "net_io": "932kB / 115kB"
+    },
+    "alloy": {
+      "cpu_perc": "1.09%",
+      "mem_usage": "153MiB / 256MiB",
+      "mem_perc": "59.77%",
+      "net_io": "208MB / 55.1MB"
+    }
+  },
+  "label_schema_observed_clean": {
+    "fintech_http_requests_total": [
+      "__name__",
+      "corridor",
+      "endpoint",
+      "instance",
+      "job",
+      "merchant_tier",
+      "service",
+      "status_code"
+    ],
+    "fintech_payment_volume_inr_total": [
+      "__name__",
+      "corridor",
+      "instance",
+      "job",
+      "merchant_tier",
+      "service",
+      "status"
+    ]
+  }
+}

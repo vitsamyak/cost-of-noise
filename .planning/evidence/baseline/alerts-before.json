@@ -1,0 +1,202 @@
+{
+  "metadata": {
+    "capture_window": {
+      "warmup_note": "All 10 containers started 2026-12-19T08:00:30-32Z (~7.5+ min prior to T0).",
+      "start_utc": "2026-12-19T08:08:32.357723+00:00",
+      "end_utc": "2026-12-19T08:13:49.676538+00:00",
+      "duration_seconds": 317.32
+    },
+    "git": {
+      "branch": "feature/sanshrey-observability",
+      "commit_sha": "33f78ae63ee3d8b74617bef110e13e16892c9321"
+    },
+    "runtime_settings": {
+      "traffic-gen": {
+        "TRAFFIC_INTERVAL_S": "0.75"
+      },
+      "payment-gateway": {
+        "HEARTBEAT_INTERVAL_S": "2.0",
+        "INITIAL_FAULT_MODE": "normal",
+        "OTEL_EXPORTER_OTLP_ENDPOINT": "http://alloy:4317"
+      },
+      "ledger-service": {
+        "HEARTBEAT_INTERVAL_S": "2.0",
+        "OTEL_EXPORTER_OTLP_ENDPOINT": "http://alloy:4317"
+      },
+      "fraud-check": {
+        "HEARTBEAT_INTERVAL_S": "2.0",
+        "OTEL_EXPORTER_OTLP_ENDPOINT": "http://alloy:4317"
+      }
+    },
+    "config_sha256": {
+      "telemetry/alloy/config.alloy": "218B553C1C207091B8E662B5E5F0B16888CC11AC01A22ED28D9A5F87AD90C7DB",
+      "telemetry/prometheus/prometheus.yml": "D73BA7EAE93DE504C6B6316E7FFED7431558F7722D81BF13B301E5C1AD5E442C",
+      "telemetry/loki/loki.yaml": "AC18BC93F34CAE5B9FC87200D4BF5608CF55624BC87F80895CC6ACCB60C71E88",
+      "telemetry/tempo/tempo.yaml": "FDBC5AD5811D4CE56712DDD09E08BBFEB523439C84B0C029D2D636AB9A3C5E13",
+      "telemetry/grafana/provisioning/datasources/datasources.yaml": "D02CC3ACE7826ACAF8FBDEC63F83033EE6E8D4083376C6A08126F2EDEB863F68",
+      "telemetry/grafana/provisioning/alerting/noisy-alerts.yaml": "EA0BDF4D0999A3A083BD68E49772A0EC4966AB83E6431B9726AFE2F7853888FF"
+    },
+    "readiness_at_t0": {
+      "loki": {
+        "status": 200,
+        "body": "ready"
+      },
+      "tempo": {
+        "status": 200,
+        "body": "ready"
+      },
+      "tempo_echo": {
+        "status": 200,
+        "body": "echo"
+      },
+      "prometheus": {
+        "status": 200,
+        "body": "Prometheus Server is Ready."
+      },
+      "alloy": {
+        "status": 200,
+        "body": "Alloy is ready."
+      },
+      "grafana": {
+        "status": 200,
+        "body": "{\n  \"database\": \"ok\",\n  \"version\": \"11.4.0\",\n  \"commit\": \"b58701869e1a11b696010a6f28bd96b68a2cf0d0\"\n}"
+      }
+    }
+  },
+  "total_rules": 4,
+  "rules": [
+    {
+      "uid": "noisy_latency_flap_1",
+      "title": "Legacy Latency Warning (Too Sensitive - 20ms)",
+      "folder": "Fintech-Noise",
+      "rule_group": "noisy_legacy_alerts",
+      "for": "0s",
+      "labels": {
+        "severity": "warning",
+        "team": "payments"
+      },
+      "summary": "Fires constantly on normal sub-50ms payments",
+      "query": "histogram_quantile(0.95, sum by (le) (rate(fintech_request_duration_seconds_bucket[1m])))",
+      "threshold": [
+        {
+          "evaluator": {
+            "params": [
+              0.02
+            ],
+            "type": "gt"
+          }
+        }
+      ]
+    },
+    {
+      "uid": "noisy_latency_flap_2_dup",
+      "title": "Duplicate Latency Check (Redundant Rule)",
+      "folder": "Fintech-Noise",
+      "rule_group": "noisy_legacy_alerts",
+      "for": "0s",
+      "labels": {
+        "severity": "warning",
+        "team": "payments-backup"
+      },
+      "summary": "Duplicate alert firing alongside Legacy Latency Warning",
+      "query": "histogram_quantile(0.90, sum by (le) (rate(fintech_request_duration_seconds_bucket[1m])))",
+      "threshold": [
+        {
+          "evaluator": {
+            "params": [
+              0.015
+            ],
+            "type": "gt"
+          }
+        }
+      ]
+    },
+    {
+      "uid": "noisy_traffic_present",
+      "title": "Traffic Active Noise Ping",
+      "folder": "Fintech-Noise",
+      "rule_group": "noisy_legacy_alerts",
+      "for": "0s",
+      "labels": {
+        "severity": "info"
+      },
+      "summary": "Pages whenever any traffic arrives (>0 req/s)",
+      "query": "sum(rate(fintech_http_requests_total[1m]))",
+      "threshold": [
+        {
+          "evaluator": {
+            "params": [
+              0
+            ],
+            "type": "gt"
+          }
+        }
+      ]
+    },
+    {
+      "uid": "noisy_series_warning",
+      "title": "TSDB Active Series Over 200",
+      "folder": "Fintech-Noise",
+      "rule_group": "noisy_legacy_alerts",
+      "for": "0s",
+      "labels": {
+        "severity": "warning"
+      },
+      "summary": "High cardinality alert firing continuously without fixing labels",
+      "query": "prometheus_tsdb_head_series",
+      "threshold": [
+        {
+          "evaluator": {
+            "params": [
+              200
+            ],
+            "type": "gt"
+          }
+        }
+      ]
+    }
+  ],
+  "active_alert_instances": [
+    {
+      "alertname": "TSDB Active Series Over 200",
+      "state": "Alerting",
+      "severity": "warning",
+      "team": null,
+      "value": "1e+00",
+      "activeAt": "2026-12-19T08:01:00Z"
+    },
+    {
+      "alertname": "Traffic Active Noise Ping",
+      "state": "Normal",
+      "severity": "info",
+      "team": null,
+      "value": "",
+      "activeAt": "2026-12-19T08:01:00Z"
+    },
+    {
+      "alertname": "Legacy Latency Warning (Too Sensitive - 20ms)",
+      "state": "Alerting",
+      "severity": "warning",
+      "team": "payments",
+      "value": "1e+00",
+      "activeAt": "2026-12-19T08:01:00Z"
+    },
+    {
+      "alertname": "Duplicate Latency Check (Redundant Rule)",
+      "state": "Alerting",
+      "severity": "warning",
+      "team": "payments-backup",
+      "value": "1e+00",
+      "activeAt": "2026-12-19T08:01:00Z"
+    }
+  ],
+  "firing_count": 3,
+  "pending_count": 0,
+  "normal_count": 1,
+  "notes": [
+    "Legacy Latency Warning (P95 > 20ms) and Duplicate Latency Check (P90 > 15ms) are overlapping/duplicate rules firing constantly on normal 30-80ms traffic.",
+    "TSDB Active Series Over 200 fires continuously without addressing unbounded labels.",
+    "Traffic Active Noise Ping evaluates sum(rate(fintech_http_requests_total[1m])) > 0, which evaluates to 0 (Normal) because every series is incremented only once due to unique tx_id/request_id labels.",
+    "Grafana Alertmanager logs show default email notifier fails with 'SMTP not configured'."
+  ]
+}

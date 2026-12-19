@@ -1,0 +1,102 @@
+{
+  "metadata": {
+    "phase": "Phase 4 \u2014 Metric-First Trace Pipeline & Tail Sampling",
+    "start_utc": "2026-12-19T08:51:00.857756+00:00",
+    "end_utc": "2026-12-19T08:56:24.009039+00:00",
+    "duration_seconds": 323.15,
+    "traffic_interval_s": 0.75,
+    "fault_mode": "normal"
+  },
+  "baseline_reference": {
+    "accepted_spans_per_sec": 32.8692,
+    "exported_spans_per_sec": 32.3681,
+    "promql_exported_spans_per_sec": 32.5895,
+    "tempo_traces_5m": 1654,
+    "health_traces_5m": 1176,
+    "metrics_traces_5m": 96
+  },
+  "after_normal_5m": {
+    "accepted_spans_delta": 10531.0,
+    "accepted_spans_per_sec": 32.5885,
+    "exported_spans_delta": 969.0,
+    "exported_spans_per_sec": 2.9986,
+    "failed_spans_delta": 0.0,
+    "policy_eval_errors_delta": 0.0,
+    "dropped_too_early_delta": 0.0,
+    "exported_over_accepted_ratio": 0.092,
+    "tail_sampling_policy_deltas": {
+      "__global__:false": 333.0,
+      "__global__:true": 59.0,
+      "errors_bool_attr:false": 392.0,
+      "errors_http_5xx:false": 392.0,
+      "errors_http_5xx_semconv:false": 392.0,
+      "errors_status_code:false": 392.0,
+      "high_value_inr:false": 360.0,
+      "high_value_inr:true": 32.0,
+      "ledger_mismatch:false": 392.0,
+      "routine_payments_8pct:false": 361.0,
+      "routine_payments_8pct:true": 31.0,
+      "silent_mismatch:false": 392.0,
+      "slow_traces_800ms:false": 392.0
+    },
+    "tempo_traces_returned": 56,
+    "tempo_by_route": {
+      "payment-gateway | POST /pay": 56
+    },
+    "health_traces_count": 0,
+    "metrics_traces_count": 0,
+    "high_value_traces_retained": 32
+  },
+  "reduction_percentages": {
+    "exported_spans_per_sec_pct": 90.74,
+    "tempo_traces_5m_pct": 96.61,
+    "health_traces_pct": 100.0,
+    "metrics_traces_pct": 100.0
+  },
+  "spanmetrics_and_exemplars": {
+    "calls_total_exemplar_count": 1714,
+    "duration_bucket_exemplar_count": 7688,
+    "spanmetrics_post_pay_rps_5m": 1.2035,
+    "app_metric_post_pay_rps_5m": 1.2069,
+    "spanmetrics_post_pay_p95_ms_5m": 97.96,
+    "app_metric_post_pay_p95_ms_5m": 97.82
+  },
+  "fault_replay_retention_check": {
+    "window_start_utc": "2026-12-19T08:56:28.366885+00:00",
+    "window_end_utc": "2026-12-19T08:57:30.976975+00:00",
+    "exit_code": 0,
+    "restored_to_normal": true,
+    "expected_silent_mismatches_from_prom": 42,
+    "retained_silent_mismatch_traces": 42,
+    "expected_pg_5xx_from_prom": 40,
+    "retained_5xx_error_traces": 40,
+    "retained_span_error_true_traces": 27,
+    "retained_slow_gt_800ms_traces": 29,
+    "retained_high_value_traces": 11,
+    "health_traces_during_replay": 0
+  },
+  "resources_t1": {
+    "alloy": {
+      "BlockIO": "0B / 7.57MB",
+      "CPUPerc": "1.38%",
+      "Container": "alloy",
+      "ID": "cce413be309e",
+      "MemPerc": "68.44%",
+      "MemUsage": "175.2MiB / 256MiB",
+      "Name": "alloy",
+      "NetIO": "233MB / 64.1MB",
+      "PIDs": "18"
+    },
+    "tempo": {
+      "BlockIO": "0B / 59MB",
+      "CPUPerc": "0.14%",
+      "Container": "tempo",
+      "ID": "20d80107d61a",
+      "MemPerc": "64.73%",
+      "MemUsage": "248.6MiB / 384MiB",
+      "Name": "tempo",
+      "NetIO": "4.46MB / 1.92MB",
+      "PIDs": "18"
+    }
+  }
+}

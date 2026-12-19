@@ -55,8 +55,18 @@ def test_happy_payment_and_high_cardinality_metrics(monkeypatch) -> None:
     assert body["settled_inr"] == 1250.0
 
     metrics_text = client.get("/metrics").text
-    assert 'user_id="usr_99991"' in metrics_text
-    assert "tx_id=" in metrics_text
+    # Phase 2 decision: unbounded labels (user_id, tx_id, request_id, instance_ip)
+    # were intentionally removed at source to prevent TSDB explosion & counter collisions.
+    # Replace obsolete trap assertions with bounded business-label assertions.
+    assert 'user_id="usr_99991"' not in metrics_text
+    assert "tx_id=" not in metrics_text
+    assert 'request_id=' not in metrics_text
+    assert 'instance_ip=' not in metrics_text
+    assert 'corridor="upi_collect"' in metrics_text
+    assert 'merchant_tier="retail"' in metrics_text
+    assert 'status_code="200"' in metrics_text
+    assert 'service="payment-gateway"' in metrics_text
+    assert "fintech_payment_volume_inr_total{" in metrics_text
 
 
 def test_silent_mismatch_fault_mode(monkeypatch) -> None:

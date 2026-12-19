@@ -14,6 +14,7 @@ from opentelemetry import trace
 from pydantic import BaseModel
 
 from services.common.telemetry import (
+    mark_span_error,
     record_high_cardinality_metric,
     setup_telemetry,
     start_debug_heartbeat,
@@ -70,6 +71,7 @@ async def score_transaction(req: FraudRequest) -> dict[str, object]:
             if req.simulate_timeout and random.random() < 0.7:
                 await asyncio.sleep(1.5)
                 status_code = 504
+                mark_span_error(span, 504, "fraud engine timed out")
                 log.error("fraud_model_timeout tx_id=%s user_id=%s", req.tx_id, req.user_id)
                 raise HTTPException(status_code=504, detail="fraud engine timed out")
 

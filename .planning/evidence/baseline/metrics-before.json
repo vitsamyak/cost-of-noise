@@ -1,0 +1,264 @@
+{
+  "metadata": {
+    "capture_window": {
+      "warmup_note": "All 10 containers started 2026-12-19T08:00:30-32Z (~7.5+ min prior to T0).",
+      "start_utc": "2026-12-19T08:08:32.357723+00:00",
+      "end_utc": "2026-12-19T08:13:49.676538+00:00",
+      "duration_seconds": 317.32
+    },
+    "git": {
+      "branch": "feature/sanshrey-observability",
+      "commit_sha": "33f78ae63ee3d8b74617bef110e13e16892c9321"
+    },
+    "runtime_settings": {
+      "traffic-gen": {
+        "TRAFFIC_INTERVAL_S": "0.75"
+      },
+      "payment-gateway": {
+        "HEARTBEAT_INTERVAL_S": "2.0",
+        "INITIAL_FAULT_MODE": "normal",
+        "OTEL_EXPORTER_OTLP_ENDPOINT": "http://alloy:4317"
+      },
+      "ledger-service": {
+        "HEARTBEAT_INTERVAL_S": "2.0",
+        "OTEL_EXPORTER_OTLP_ENDPOINT": "http://alloy:4317"
+      },
+      "fraud-check": {
+        "HEARTBEAT_INTERVAL_S": "2.0",
+        "OTEL_EXPORTER_OTLP_ENDPOINT": "http://alloy:4317"
+      }
+    },
+    "config_sha256": {
+      "telemetry/alloy/config.alloy": "218B553C1C207091B8E662B5E5F0B16888CC11AC01A22ED28D9A5F87AD90C7DB",
+      "telemetry/prometheus/prometheus.yml": "D73BA7EAE93DE504C6B6316E7FFED7431558F7722D81BF13B301E5C1AD5E442C",
+      "telemetry/loki/loki.yaml": "AC18BC93F34CAE5B9FC87200D4BF5608CF55624BC87F80895CC6ACCB60C71E88",
+      "telemetry/tempo/tempo.yaml": "FDBC5AD5811D4CE56712DDD09E08BBFEB523439C84B0C029D2D636AB9A3C5E13",
+      "telemetry/grafana/provisioning/datasources/datasources.yaml": "D02CC3ACE7826ACAF8FBDEC63F83033EE6E8D4083376C6A08126F2EDEB863F68",
+      "telemetry/grafana/provisioning/alerting/noisy-alerts.yaml": "EA0BDF4D0999A3A083BD68E49772A0EC4966AB83E6431B9726AFE2F7853888FF"
+    },
+    "readiness_at_t0": {
+      "loki": {
+        "status": 200,
+        "body": "ready"
+      },
+      "tempo": {
+        "status": 200,
+        "body": "ready"
+      },
+      "tempo_echo": {
+        "status": 200,
+        "body": "echo"
+      },
+      "prometheus": {
+        "status": 200,
+        "body": "Prometheus Server is Ready."
+      },
+      "alloy": {
+        "status": 200,
+        "body": "Alloy is ready."
+      },
+      "grafana": {
+        "status": 200,
+        "body": "{\n  \"database\": \"ok\",\n  \"version\": \"11.4.0\",\n  \"commit\": \"b58701869e1a11b696010a6f28bd96b68a2cf0d0\"\n}"
+      }
+    }
+  },
+  "head_series": {
+    "t0": 6146.0,
+    "t1": 9176.0,
+    "delta_in_window": 3030.0
+  },
+  "sample_ingestion_rate": {
+    "promql_rate_5m_samples_per_sec": 731.2456,
+    "window_delta_samples": 225758.0,
+    "window_avg_samples_per_sec": 711.4548
+  },
+  "fintech_series_by_metric": {
+    "fintech_active_fault_mode": 5,
+    "fintech_http_requests_created": 2878,
+    "fintech_http_requests_total": 2878,
+    "fintech_payment_volume_inr_created": 953,
+    "fintech_payment_volume_inr_total": 953,
+    "fintech_request_duration_seconds_bucket": 30,
+    "fintech_request_duration_seconds_count": 3,
+    "fintech_request_duration_seconds_created": 3,
+    "fintech_request_duration_seconds_sum": 3
+  },
+  "fintech_http_requests_total_by_service_endpoint": [
+    {
+      "service": "payment-gateway",
+      "endpoint": "/pay",
+      "series_count": 966
+    },
+    {
+      "service": "ledger-service",
+      "endpoint": "/ledger/record",
+      "series_count": 954
+    },
+    {
+      "service": "fraud-check",
+      "endpoint": "/fraud/score",
+      "series_count": 958
+    }
+  ],
+  "unbounded_label_unique_counts": {
+    "user_id_on_http_requests": 877.0,
+    "tx_id_on_http_requests": 966.0,
+    "request_id_on_http_requests": 2878.0,
+    "instance_ip_on_http_requests": 3.0,
+    "user_id_on_payment_volume": 877.0,
+    "tx_id_on_payment_volume": 966.0,
+    "global_label_value_counts": {
+      "user_id": 877,
+      "tx_id": 966,
+      "request_id": 2878,
+      "instance_ip": 3,
+      "corridor": 0,
+      "merchant_tier": 3,
+      "status_code": 2,
+      "status": 1,
+      "endpoint": 4,
+      "service": 3
+    }
+  },
+  "business_totals": {
+    "note": "Sum of raw counter values at T1 plus exact T1-T0 deltas over the 5m measurement window.",
+    "fintech_http_requests_total_sum_t1": 2853.0,
+    "fintech_http_requests_total_delta_5m": 1135.0,
+    "fintech_http_requests_total_avg_rps_from_delta": 3.5768,
+    "fintech_request_duration_seconds_count_delta_5m": 1147.0,
+    "fintech_request_duration_seconds_rate_5m": 3.6244,
+    "fintech_payment_volume_inr_total_sum_t1": 1639098.35,
+    "fintech_payment_volume_inr_total_delta_5m": 614753.42,
+    "fintech_payment_volume_inr_per_min_from_delta": 116240.21,
+    "requests_by_service_endpoint": [
+      {
+        "service": "payment-gateway",
+        "endpoint": "/pay",
+        "total_requests": 966.0
+      },
+      {
+        "service": "ledger-service",
+        "endpoint": "/ledger/record",
+        "total_requests": 954.0
+      },
+      {
+        "service": "fraud-check",
+        "endpoint": "/fraud/score",
+        "total_requests": 958.0
+      }
+    ],
+    "requests_by_service_status_code": [
+      {
+        "service": "payment-gateway",
+        "status_code": "200",
+        "total_requests": 966.0
+      },
+      {
+        "service": "ledger-service",
+        "status_code": "200",
+        "total_requests": 954.0
+      },
+      {
+        "service": "fraud-check",
+        "status_code": "200",
+        "total_requests": 958.0
+      }
+    ],
+    "payment_volume_by_tier_status": [
+      {
+        "service": "payment-gateway",
+        "status": "ok",
+        "merchant_tier": "smb",
+        "total_inr": 514340.6
+      },
+      {
+        "service": "payment-gateway",
+        "status": "ok",
+        "merchant_tier": "enterprise",
+        "total_inr": 507153.36
+      },
+      {
+        "service": "payment-gateway",
+        "status": "ok",
+        "merchant_tier": "retail",
+        "total_inr": 624002.29
+      }
+    ]
+  },
+  "latency_and_rate_diagnostics": {
+    "p95_overall_seconds_5m": 0.0927,
+    "p90_overall_seconds_5m": 0.0849,
+    "p95_by_service_endpoint_5m": [
+      {
+        "service": "payment-gateway",
+        "endpoint": "/pay",
+        "p95_seconds": 0.0973
+      },
+      {
+        "service": "ledger-service",
+        "endpoint": "/ledger/record",
+        "p95_seconds": 0.0095
+      },
+      {
+        "service": "fraud-check",
+        "endpoint": "/fraud/score",
+        "p95_seconds": 0.0878
+      }
+    ],
+    "rate_bug_sum_rate_fintech_http_requests_total_1m": 0.0,
+    "rate_bug_sum_rate_fintech_http_requests_total_5m": 0.0,
+    "rate_bug_explanation": "Because every tx_id/request_id creates a unique series incremented exactly once, PromQL rate() sees 1 unique counter value per series and returns 0/s."
+  },
+  "label_schema_observed": {
+    "fintech_http_requests_total": [
+      "__name__",
+      "endpoint",
+      "exported_service",
+      "instance",
+      "instance_ip",
+      "job",
+      "request_id",
+      "service",
+      "status_code",
+      "tx_id",
+      "user_id"
+    ],
+    "fintech_payment_volume_inr_total": [
+      "__name__",
+      "exported_service",
+      "instance",
+      "job",
+      "merchant_tier",
+      "service",
+      "status",
+      "tx_id",
+      "user_id"
+    ],
+    "fintech_request_duration_seconds_bucket": [
+      "__name__",
+      "endpoint",
+      "exported_service",
+      "instance",
+      "job",
+      "le",
+      "service",
+      "status"
+    ],
+    "fintech_active_fault_mode": [
+      "__name__",
+      "exported_service",
+      "instance",
+      "job",
+      "mode",
+      "service"
+    ],
+    "fintech_silent_settlement_mismatch_total": "NO_SERIES_IN_NORMAL_MODE (emitted only on first mismatch)",
+    "note_exported_service": "Alloy scrape target sets service=<name>, causing app's own service label to appear as exported_service."
+  },
+  "prometheus_remote_write_from_alloy": {
+    "samples_delta": null,
+    "failed_samples_delta": null,
+    "retried_samples_delta": null
+  }
+}
